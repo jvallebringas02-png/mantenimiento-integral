@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bringas Servicios | Mantenimiento Integral en Callao y Lima</title>
-  <meta name="description" content="Gasfitería, electricidad, albañilería, drywall y desatoros en República Panamá 770, Santa Marina Norte, Callao y Lima." />
+  <meta name="description" content="Quiénes somos, servicios de gasfitería, electricidad, albañilería, drywall y desatoros en República Panamá 770, Santa Marina Norte, Callao y Lima." />
   <style>
     :root {
       --azul: #0d6efd;
@@ -27,7 +27,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--fondo);
       color: var(--gris-oscuro);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Portada / Hero */
@@ -48,7 +48,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(11, 24, 41, 0.86) 0%, rgba(11, 24, 41, 0.58) 55%, rgba(11, 24, 41, 0.35) 100%);
+      background: linear-gradient(90deg, rgba(11, 24, 41, 0.88) 0%, rgba(11, 24, 41, 0.62) 55%, rgba(11, 24, 41, 0.35) 100%);
       z-index: 1;
     }
 
@@ -89,18 +89,21 @@
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 640px;
       font-size: 1.05rem;
       color: #f1f5f9;
     }
 
-    /* Sección principal */
+    /* Contenedor general */
     .contenedor {
       max-width: 1120px;
       margin: -36px auto 64px;
       padding: 0 20px;
       position: relative;
       z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
 
     .grid-cotizacion {
@@ -110,15 +113,17 @@
       align-items: start;
     }
 
-    .panel-info {
+    .panel-info,
+    .seccion-bloque {
       background: var(--blanco);
       border-radius: 14px;
       padding: 32px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
-    .panel-info h2 {
-      font-size: 1.7rem;
+    .panel-info h2,
+    .seccion-bloque h2 {
+      font-size: 1.65rem;
       color: var(--azul-oscuro);
       margin-bottom: 10px;
     }
@@ -128,11 +133,13 @@
       height: 4px;
       background: var(--naranja);
       margin-bottom: 16px;
+      border-radius: 2px;
     }
 
-    .panel-info p {
+    .panel-info p,
+    .seccion-bloque p {
       color: var(--gris-texto);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .lista-servicios {
@@ -196,17 +203,9 @@
       opacity: 0.96;
     }
 
-    .btn-whatsapp {
-      background-color: #1ea952;
-    }
-
-    .btn-messenger {
-      background-color: var(--naranja);
-    }
-
-    .btn-llamar-tarjeta {
-      background-color: var(--azul);
-    }
+    .btn-whatsapp { background-color: #1ea952; }
+    .btn-messenger { background-color: var(--naranja); }
+    .btn-llamar-tarjeta { background-color: var(--azul); }
 
     .meta-tarjeta {
       font-size: 0.88rem;
@@ -214,6 +213,32 @@
       border-top: 1px solid #e9ecef;
       padding-top: 14px;
       margin-top: 6px;
+    }
+
+    /* Tarjetas detalladas de servicios */
+    .grid-tarjetas-servicios {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .tarjeta-servicio {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      background: #f8fafc;
+    }
+
+    .tarjeta-servicio h3 {
+      font-size: 1.05rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .tarjeta-servicio p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
     }
 
     /* Footer */
@@ -272,7 +297,8 @@
     }
 
     @media (max-width: 900px) {
-      .grid-cotizacion {
+      .grid-cotizacion,
+      .grid-tarjetas-servicios {
         grid-template-columns: 1fr;
       }
 
@@ -292,7 +318,8 @@
       }
 
       .panel-info,
-      .tarjeta-cotizacion {
+      .tarjeta-cotizacion,
+      .seccion-bloque {
         padding: 22px;
       }
     }
@@ -359,6 +386,62 @@
         </div>
       </aside>
     </section>
+
+    <!-- Quiénes somos -->
+    <section class="seccion-bloque" id="quienes-somos">
+      <h2>Quiénes somos</h2>
+      <div class="linea-pequena"></div>
+      <p>
+        <strong>Bringas Servicios</strong> es un equipo técnico dedicado al mantenimiento integral,
+        reparación y acondicionamiento de viviendas, locales comerciales, oficinas y galerías
+        en el Callao y Lima Metropolitana.
+      </p>
+      <p>
+        Trabajamos con diagnóstico directo, presupuestos claros y atención de lunes a sábado desde
+        nuestra base en República Panamá 770, Santa Marina Norte, Callao.
+      </p>
+    </section>
+
+    <!-- Servicios -->
+    <section class="seccion-bloque" id="servicios">
+      <h2>Servicios</h2>
+      <div class="linea-pequena"></div>
+      <p>
+        Soluciones prácticas para averías urgentes y mantenimiento preventivo:
+      </p>
+
+      <div class="grid-tarjetas-servicios">
+        <article class="tarjeta-servicio">
+          <h3>Gasfitería y fugas</h3>
+          <p>Reparación de tuberías, griferías, válvulas, tanques, cisternas y conexiones sanitarias.</p>
+        </article>
+
+        <article class="tarjeta-servicio">
+          <h3>Electricidad y tableros</h3>
+          <p>Instalación de luminarias, tomacorrientes, llaves térmicas, cableado y revisión de tableros.</p>
+        </article>
+
+        <article class="tarjeta-servicio">
+          <h3>Albañilería y acabados</h3>
+          <p>Resanes, tarrajeos, pisos, enchapes, reparación de muros y acabados para locales y hogares.</p>
+        </article>
+
+        <article class="tarjeta-servicio">
+          <h3>Drywall y tabiquería</h3>
+          <p>Divisiones de ambientes, cielos rasos, cajonería y adecuaciones rápidas para oficinas y comercios.</p>
+        </article>
+
+        <article class="tarjeta-servicio">
+          <h3>Desatoros y mantenimiento</h3>
+          <p>Limpieza de registros, desagües y mantenimiento periódico para evitar obstrucciones.</p>
+        </article>
+
+        <article class="tarjeta-servicio">
+          <h3>Visitas y presupuestos</h3>
+          <p>Evaluación en sitio en Callao y Lima previa coordinación por WhatsApp, llamada o correo.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- Pie de página -->
@@ -374,9 +457,8 @@
     </p>
   </footer>
 
-  <!-- Botones flotantes (ordenados por prioridad; Llamar solo en móvil; Correo vía Gmail web) -->
+  <!-- Botones flotantes -->
   <div class="flotantes-contacto" aria-label="Canales de contacto rápidos">
-    <!-- 1. WhatsApp -->
     <a href="https://wa.me/51982893090?text=Hola%20Bringas%20Servicios,%20vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20cotizar"
        target="_blank" rel="noopener" aria-label="WhatsApp"
        class="btn-flotante flot-wa">
@@ -386,7 +468,6 @@
       <span>WhatsApp</span>
     </a>
 
-    <!-- 2. Llamar (solo en celular) -->
     <a href="tel:+51982893090" aria-label="Llamar"
        class="btn-flotante flot-tel solo-movil">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -395,7 +476,6 @@
       <span>Llamar</span>
     </a>
 
-    <!-- 3. Facebook -->
     <a href="https://www.facebook.com/"
        target="_blank" rel="noopener" aria-label="Facebook"
        class="btn-flotante flot-fb">
@@ -405,7 +485,6 @@
       <span>Facebook</span>
     </a>
 
-    <!-- 4. Correo (Gmail web) -->
     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lyjservibringasservicios@gmail.com&su=Cotizaci%C3%B3n%20Bringas%20Servicios"
        target="_blank" rel="noopener" aria-label="Correo"
        class="btn-flotante flot-mail">
