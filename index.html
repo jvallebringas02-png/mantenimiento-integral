@@ -94,9 +94,21 @@
         white-space: nowrap;
       }
 
-      /* Posición de la portada */
+      /* Portada proporcional en escritorio */
+      .ftco-cover-1,
+      .ftco-cover-1 .container > .row {
+        min-height: 400px;
+        height: 420px;
+      }
+
       .ftco-cover-1 {
-        background-position: center 20%;
+        background-size: cover;
+        background-position: center 65%;
+      }
+
+      .ftco-cover-1 h1 {
+        font-size: 2.3rem;
+        line-height: 1.2;
       }
 
       /* Mostrar botón de llamada solo en móviles */
@@ -110,8 +122,11 @@
         }
         .ftco-cover-1,
         .ftco-cover-1 .container > .row {
-          min-height: 420px;
+          min-height: 360px;
           height: auto;
+        }
+        .ftco-cover-1 {
+          background-position: center 60%;
         }
         .ftco-cover-1 h1 {
           font-size: 1.9rem;
@@ -191,7 +206,7 @@
       </header>
 
       <div class="ftco-blocks-cover-1">
-        <div class="ftco-cover-1 overlay" style="background-image: url('images/portada-bringas.jpg'); background-position: center 20%;">
+        <div class="ftco-cover-1 overlay" style="background-image: url('images/portada-bringas.jpg'); background-position: center 65%;">
           <div class="container">
             <div class="row align-items-center">
               <div class="col-lg-6">
