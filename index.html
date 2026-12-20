@@ -116,6 +116,88 @@
         display: none !important;
       }
 
+      /* Estilos de la burbuja Asistente Bringas (izquierda para no tapar tus botones) */
+      #btn-wa-bringas {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: #075e54;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 18px;
+        font-family: "Work Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        z-index: 9999;
+      }
+      #panel-wa-bringas {
+        display: none;
+        position: fixed;
+        bottom: 75px;
+        left: 20px;
+        width: 280px;
+        max-width: calc(100vw - 40px);
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        font-family: "Work Sans", sans-serif;
+        overflow: hidden;
+        z-index: 9999;
+      }
+      #panel-wa-bringas .wa-header {
+        background: #075e54;
+        color: #fff;
+        padding: 12px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      #panel-wa-bringas .wa-body {
+        padding: 12px;
+        font-size: 13px;
+        color: #333;
+      }
+      #panel-wa-bringas .wa-opcion {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #0f172a;
+      }
+      #panel-wa-bringas .wa-opcion:hover {
+        background: #e2e8f0;
+      }
+      #panel-wa-bringas input,
+      #panel-wa-bringas button.wa-enviar {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      #panel-wa-bringas input {
+        border: 1px solid #cbd5e1;
+        margin-bottom: 8px;
+      }
+      #panel-wa-bringas button.wa-enviar {
+        background: #25d366;
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
       @media (max-width: 991.98px) {
         .site-logo a {
           font-size: 1.05rem;
@@ -593,6 +675,68 @@
     <script src="js/aos.js"></script>
 
     <script src="js/main.js"></script>
+
+    <!-- Asistente virtual flotante (izquierda) conectado al WhatsApp 982 893 090 -->
+    <button id="btn-wa-bringas" onclick="toggleBringasChat()">
+      💬 ¿Necesitas ayuda?
+    </button>
+
+    <div id="panel-wa-bringas">
+      <div class="wa-header">
+        <strong>Asistente Bringas</strong>
+        <span style="cursor:pointer;" onclick="toggleBringasChat()">✕</span>
+      </div>
+
+      <div id="wa-paso-1" class="wa-body">
+        <p style="margin:0 0 8px;">Hola, ¿qué servicio necesitas en Callao o Lima?</p>
+        <button class="wa-opcion" onclick="elegirServicio('Gasfitería')">🔧 Gasfitería</button>
+        <button class="wa-opcion" onclick="elegirServicio('Electricidad')">⚡ Electricidad</button>
+        <button class="wa-opcion" onclick="elegirServicio('Albañilería')">🧱 Albañilería</button>
+        <button class="wa-opcion" onclick="elegirServicio('Drywall')">🏗️ Drywall</button>
+        <button class="wa-opcion" onclick="elegirServicio('Desatoros')">🚿 Desatoros</button>
+        <button class="wa-opcion" onclick="elegirServicio('Mantenimiento integral')">🛠️ Mantenimiento integral</button>
+      </div>
+
+      <div id="wa-paso-2" class="wa-body" style="display:none;">
+        <p style="margin:0 0 6px;">Servicio: <strong id="wa-servicio-elegido"></strong></p>
+        <input type="text" id="wa-distrito-input" placeholder="Tu distrito (ej. Santa Marina Norte)">
+        <input type="text" id="wa-detalle-input" placeholder="Breve detalle del problema (opcional)">
+        <button class="wa-enviar" onclick="irAWhatsApp()">Enviar por WhatsApp</button>
+        <p style="margin:8px 0 0; text-align:center;">
+          <a href="#" onclick="volverPaso1(event)" style="color:#075e54; font-size:12px;">← Cambiar servicio</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const TELEFONO_BRINGAS = "51982893090";
+      let servicioSeleccionado = "";
+
+      function toggleBringasChat() {
+        const panel = document.getElementById("panel-wa-bringas");
+        panel.style.display = (panel.style.display === "block") ? "none" : "block";
+      }
+
+      function elegirServicio(servicio) {
+        servicioSeleccionado = servicio;
+        document.getElementById("wa-servicio-elegido").textContent = servicio;
+        document.getElementById("wa-paso-1").style.display = "none";
+        document.getElementById("wa-paso-2").style.display = "block";
+      }
+
+      function volverPaso1(e) {
+        e.preventDefault();
+        document.getElementById("wa-paso-2").style.display = "none";
+        document.getElementById("wa-paso-1").style.display = "block";
+      }
+
+      function irAWhatsApp() {
+        const distrito = document.getElementById("wa-distrito-input").value.trim() || "No especificado";
+        const detalle = document.getElementById("wa-detalle-input").value.trim() || "Quisiera una cotización";
+        const mensaje = `Hola Bringas Servicios, necesito *${servicioSeleccionado}* en *${distrito}*. Detalle: ${detalle}`;
+        window.open(`https://wa.me/${TELEFONO_BRINGAS}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener");
+      }
+    </script>
 
     <!-- Botones flotantes de contacto -->
     <div style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;">
